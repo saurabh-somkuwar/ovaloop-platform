@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "OvaLoop",
+    "slug": "ovaloop",
+    "version": "0.1.0",
+    "scheme": "ovaloop",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ovaloop.app"
+    },
+    "android": {
+      "package": "com.ovaloop.app"
+    },
+    "plugins": ["expo-router", "expo-video"]
+  }
+}
