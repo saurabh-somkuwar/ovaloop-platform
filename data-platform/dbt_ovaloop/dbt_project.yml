@@ -1,0 +1,16 @@
+name: 'ovaloop_analytics'
+version: '1.0.0'
+config-version: 2
+profile: 'ovaloop_databricks'
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+models:
+  ovaloop_analytics:
+    staging:
+      +materialized: view
+      +schema: silver
+    marts:
+      +materialized: table
+      +file_format: delta
+      +schema: gold

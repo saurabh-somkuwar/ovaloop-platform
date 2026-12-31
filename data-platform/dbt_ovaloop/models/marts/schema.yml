@@ -1,0 +1,22 @@
+version: 2
+sources:
+  - name: bronze
+    catalog: ovaloop_prod
+    schema: bronze
+    tables:
+      - name: raw_daily_logs
+models:
+  - name: stg_daily_logs
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: log_date
+        tests: [not_null]
+  - name: mart_opd_30min_brief
+    columns:
+      - name: user_id
+        tests: [not_null, unique]
+      - name: triage_status
+        tests:
+          - accepted_values:
+              values: ['Steady Rhythm', 'Watch & Track', 'Worth an OB/GYN Check']

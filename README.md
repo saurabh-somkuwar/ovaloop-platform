@@ -1,25 +1,32 @@
-# OvaLoop Platform
+# OvaLoop — Women's Reproductive Health Platform & Multi-Cloud Lakehouse
 
-Short-form social care, irregular-cycle tracking, and verified OB/GYN telehealth for PCOS & fertility.
+**OvaLoop** is an end-to-end reproductive health platform built for women in India (general wellness, PCOS/irregular cycles, pain/PMS, and fertility/ovulation), paired with a **multi-cloud Data Engineering Lakehouse** (**AWS S3 / GCP GCS -> Databricks Auto Loader -> Unity Catalog Delta Lake -> PySpark & dbt SQL**) powering a structured **30-Minute 1-Page OB/GYN OPD Brief**.
 
-## Repository Structure
+## Architecture Overview
 
-```text
-ovaloop-platform/
-├── apps/
-│   ├── mobile/                  # Expo (React Native + TypeScript) iOS & Android app
-│   └── web-portal/              # Next.js (App Router) Doctor & Creator Studio
-├── supabase/
-│   ├── migrations/              # PostgreSQL schema & Row-Level Security policies
-│   └── functions/               # Edge functions (Cloudflare Stream webhook)
-└── packages/
-    └── shared-types/            # Shared TypeScript interfaces & phenotype scoring
-```
+    [Expo React Native / Web App]   [Flo / Clue / Maya CSV]   [Diagnostic Lab Markers]
+                  |                           |                          |
+                  +---------------------------+--------------------------+
+                                              |
+                            AWS S3 (s3://)  &  GCP GCS (gs://)
+                                              |
+                        Databricks Auto Loader (cloudFiles, availableNow)
+                                              |
+                         Unity Catalog Bronze (raw_daily_logs, Delta)
+                                              |
+                      PySpark MERGE + dbt SQL (stg_daily_logs, Silver)
+                                              |
+                      Gold OPD Mart (mart_opd_30min_brief, Delta Lake)
+                                              |
+                  Next.js OB/GYN Advisor Portal (30-Min Consult Brief)
 
 ## Quick Start
 
-1. Copy `.env.example` to `.env` and fill in your Supabase, Cloudflare Stream, and Daily.co keys.
-2. Push database migrations: `supabase db push`
-3. Install dependencies: `pnpm install`
-4. Run mobile app: `pnpm dev:mobile`
-5. Run creator/doctor web portal: `pnpm dev:web`
+### Mobile App (Expo Web)
+    pnpm install
+    cd apps/mobile
+    npx expo start --web --clear
+
+### Generate Excel Findings Workbook
+    pip install openpyxl
+    python data-platform/analytics/generate_findings_excel.py
